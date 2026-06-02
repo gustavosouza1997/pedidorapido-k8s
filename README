@@ -1,0 +1,31 @@
+# Lembretes de comandos
+
+# Criar a imagem docker
+docker build -t pedidorapido-web ./app
+
+minikube start
+
+# Checar se o minikube iniciou
+kubectl get nodes
+
+# Carregar a imagem criada no minikube
+minikube image load pedidorapido-web
+
+# Adiciona todos os pods de k8s
+kubectl apply -f k8s/ 
+
+# Pega todos os containers rodando
+kubectl get pods
+
+# Aumenta a quantidade de replicas do container
+kubectl scale deployment web --replicas=10
+
+# Deletar container para testar self-healing
+kubectl delete pod nome-pod
+
+# Simular atualização sem downtime
+kubectl set image deployment/web \ web=pedidorapido-web2
+kubectl rollout status deployment/web
+
+# Pegar a url do nginx
+minikube service nginx --url
